@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Love</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffd6e7, #ffeef5, #fff0f6);
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* ===== BACKGROUND LOVE ELEMENTS (STATIC & SIMPLE) ===== */
+    .bg-decor {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-item {
+      position: absolute;
+      font-size: 28px;
+      opacity: 0.25;
+      user-select: none;
+    }
+
+    .bg-item.heart1 { top: 8%; left: 6%; }
+    .bg-item.heart2 { top: 20%; right: 10%; }
+    .bg-item.heart3 { bottom: 15%; left: 12%; }
+    .bg-item.rose1 { bottom: 10%; right: 8%; }
+    .bg-item.rose2 { top: 35%; left: 3%; }
+    .bg-item.star { top: 70%; right: 18%; font-size: 22px; }
+
+    .wrapper {
+      width: 90vw;
+      max-width: 700px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1;
+    }
+
+    /* Main landscape love letter card */
+    .letter-container {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 30px 70px rgba(255, 105, 180, 0.28);
+      background: linear-gradient(145deg, #fff9fc, #ffffff);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    /* Inner decorative elements (appear after opening) */
+    .decor {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.8s ease 0.2s;
+      z-index: 1;
+    }
+
+    .heart, .rose {
+      position: absolute;
+      font-size: 18px;
+      opacity: 0.6;
+    }
+
+    .heart:nth-child(1) { top: 12%; left: 10%; }
+    .heart:nth-child(2) { bottom: 15%; right: 12%; }
+    .heart:nth-child(3) { top: 18%; right: 18%; }
+
+    .rose:nth-child(4) { bottom: 18%; left: 14%; }
+    .rose:nth-child(5) { top: 10%; right: 8%; }
+
+    /* Cover layer */
+    .cover {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #ff8fb1, #ffb3cc);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 24px;
+      z-index: 3;
+      transition: transform 0.85s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.6s ease;
+      cursor: pointer;
+    }
+
+    .cover h1 {
+      color: white;
+      font-size: clamp(1.5rem, 4vw, 2.1rem);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-shadow: 0 6px 18px rgba(255, 77, 136, 0.35);
+    }
+
+    /* Swipe open animation */
+    .open .cover {
+      transform: translate(130%, -130%) rotate(10deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Letter content */
+    .letter {
+      position: absolute;
+      inset: 0;
+      padding: 30px 30px;
+      color: #555;
+      font-size: clamp(0.92rem, 2.4vw, 1.08rem);
+      line-height: 1.9;
+      white-space: pre-line;
+      overflow-y: auto;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.9s ease 0.25s, transform 0.9s ease 0.25s;
+      z-index: 2;
+      background: linear-gradient(180deg, #fff, #fff9fb);
+    }
+
+    .open .letter {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .open .decor {
+      opacity: 1;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+
+    /* Aesthetic scrollbar */
+    .letter::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .letter::-webkit-scrollbar-thumb {
+      background: #ffc1d6;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <!-- STATIC BACKGROUND LOVE ELEMENTS -->
+  <div class="bg-decor">
+    <div class="bg-item heart1">💗</div>
+    <div class="bg-item heart2">💖</div>
+    <div class="bg-item heart3">💕</div>
+    <div class="bg-item rose1">🌹</div>
+    <div class="bg-item rose2">🌸</div>
+    <div class="bg-item star">✨</div>
+  </div>
+
+  <div class="wrapper">
+    <div class="letter-container" id="card">
+      <!-- Inner decorative elements (inside card) -->
+      <div class="decor">
+        <div class="heart">💞</div>
+        <div class="heart">💗</div>
+        <div class="heart">💖</div>
+        <div class="rose">🌹</div>
+        <div class="rose">🌸</div>
+      </div>
+
+      <!-- Cover -->
+      <div class="cover" onclick="revealLetter()">
+        <h1>Happy Valentine’s, My Love! 💌</h1>
+      </div>
+
+      <!-- Main Letter -->
+      <div class="letter" id="letter"></div>
+    </div>
+  </div>
+
+  <script>
+    const message = `Hi My Love,
+
+Happy Valentine's Day fu!
+
+I've been thinking lately about how much nak natulunganen, haan la nga para kinyak, para kinyata, and honestly, I cant explain in a deep perfect way, ngem i appreciate you so so much.
+
+You didn’t just help me become a better person for you…
+you helped me become a better person for myself.
+
+You’re my smile when I’m upset about something else.
+You’re my peace when I’m tired.
+You’re the person I mentally come home to when everything feels heavy, and suddenly I feel relieved just knowing you’re there.
+
+You genuinely helped heal something deep inside me that was hard, sharp, and difficult to face all by myself.
+
+I don’t even know how I would be right now if I never met you.
+And that thought alone already says so much about how important you are to me.
+
+Please bear with me…
+with all my emotional dramas, my random moods, and even my anger sometimes.
+
+I’m not perfect, but I promise to love you through all your kabaliwan, our kalokohans, and every version of you — soft, chaotic, serious, and happy.
+
+I love you no matter what.
+Always have. Always will.
+
+And also I hope… ipaam-ammo nak parents mon HAHAHAHAHA.
+
+Love,
+Budong 💗`;
+
+    let opened = false;
+    let index = 0;
+
+    function revealLetter() {
+      if (opened) return;
+      opened = true;
+
+      const card = document.getElementById("card");
+      const letterEl = document.getElementById("letter");
+
+      card.classList.add("open");
+      letterEl.textContent = "";
+      typeEffect();
+    }
+
+    function typeEffect() {
+      const letterEl = document.getElementById("letter");
+      if (index < message.length) {
+        letterEl.textContent += message.charAt(index);
+        index++;
+        setTimeout(typeEffect, 18);
+      }
+    }
+  </script>
+</body>
+</html>
